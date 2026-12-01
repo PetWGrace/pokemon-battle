@@ -127,7 +127,18 @@ form.addEventListener("submit", async (event) => {
       fetch("https://pokeapi.co/api/v2/pokemon/" + secondName),
     ]);
 
-    
+    // The server answered, but it may have said "not found".
+    const missing = [];
+    if (!firstResponse.ok) {
+      missing.push(firstName);
+    }
+    if (!secondResponse.ok) {
+      missing.push(secondName);
+    }
+    if (missing.length > 0) {
+      message.textContent = "Couldn't find " + missing.join(" or ") + ".";
+      return;
+    }
 
     const first = await firstResponse.json();
     const second = await secondResponse.json();
